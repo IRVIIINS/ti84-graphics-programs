@@ -1,0 +1,17 @@
+ClrHome
+Input "TOP LEFT=",A
+Input "TOP RIGHT=",B
+Input "BOT LEFT=",C
+Input "BOT RIGHT=",D
+(A+B)/2→E
+(C+D)/2→F
+(A+C)/2→G
+(B+D)/2→H
+(A+B+C+D)/4→I
+ClrHome
+Disp "GRID"
+Disp {A,E,B}
+Disp {G,I,H}
+Disp {C,F,D}
+Disp "CENTER ANSWER"
+Disp I

@@ -1,0 +1,52 @@
+ClrHome
+Disp "ORTHO PROJECTION"
+Input "IMG WIDTH? ",W
+Input "IMG HEIGHT? ",H
+Input "LEFT? ",L
+Input "RIGHT? ",R
+Input "BOTTOM? ",B
+Input "TOP? ",T
+Input "NEAR? ",N
+Input "FAR? ",F
+Menu("DIRECTION","PIXEL TO WORLD",1,"WORLD TO PIXEL",2,"QUIT",Q)
+Lbl 1
+ClrHome
+Input "X PIXELS? ",U
+Input "FROM 1=L 2=R? ",K
+If K=2
+W-U→U
+Input "Y PIXELS? ",V
+Input "1=TOP 2=BOTTOM? ",K
+If K=1
+H-V→V
+L+(U/W)(R-L)→X
+B+(V/H)(T-B)→Y
+ClrHome
+Disp "WORLD X:",X,"WORLD Y:",Y
+Disp "Z UNKNOWN: ANY",{⁻N,⁻F},"(DEPTH N TO F)"
+Pause 
+ClrHome
+Disp "NDC X:",2U/W-1,"NDC Y:",2V/H-1
+Disp "PX FROM LEFT:",U,"PX FROM BOTTOM:",V
+Pause 
+Stop
+Lbl 2
+ClrHome
+Input "WORLD X? ",X
+Input "WORLD Y? ",Y
+Input "DEPTH POSITIVE? ",D
+(X-L)/(R-L)→P
+(Y-B)/(T-B)→Q
+ClrHome
+Disp "PX FROM LEFT:",PW,"PX FROM TOP:",(1-Q)H,"PX FROM BOTTOM:",QH
+If P<0 or P>1 or Q<0 or Q>1
+Disp "(OFF SCREEN)"
+Pause 
+ClrHome
+Disp "NDC X:",2P-1,"NDC Y:",2Q-1,"NDC Z OPENGL:",(2D-F-N)/(F-N)
+If D<N or D>F
+Disp "(OUTSIDE N/F)"
+Pause 
+Stop
+Lbl Q
+Stop

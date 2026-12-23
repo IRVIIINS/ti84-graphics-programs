@@ -1,0 +1,33 @@
+ClrHome
+Disp "BARYCENTRIC","TRIANGLE A,B,C"
+Input "XA? ",A
+Input "YA? ",B
+Input "XB? ",C
+Input "YB? ",D
+Input "XC? ",E
+Input "YC? ",F
+Input "POINT X? ",X
+Input "POINT Y? ",Y
+⁻(A-C)(F-D)+(B-D)(E-C)→G
+If G=0
+Then
+Disp "DEGENERATE TRI"
+Stop
+End
+(⁻(X-C)(F-D)+(Y-D)(E-C))/G→P
+(⁻(X-E)(B-F)+(Y-F)(A-E))/(⁻(C-E)(B-F)+(D-F)(A-E))→Q
+1-P-Q→R
+ClrHome
+Disp "VALUES AT VERTEX","TYPE AS {U,V}"
+Input "AT A? ",L₁
+Input "AT B? ",L₂
+Input "AT C? ",L₃
+PL₁+QL₂+RL₃→L₄
+ClrHome
+Disp "ALPHA BETA GAMMA",round(P,5),round(Q,5),round(R,5)
+If min({P,Q,R})<0
+Disp "(OUTSIDE TRI)"
+Pause 
+ClrHome
+Disp "INTERPOLATED:",L₄►Frac
+Pause round(L₄,5)

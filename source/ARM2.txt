@@ -1,0 +1,37 @@
+Degree
+ClrHome
+Menu("2-LINK ARM XZ","FORWARD",1,"INVERSE",2,"QUIT",Q)
+Lbl 1
+ClrHome
+Input "L1? ",A
+Input "L2? ",B
+Input "THETA1 DEG? ",C
+Input "THETA2 DEG? ",D
+A*sin(C)+B*sin(C+D)→X
+A*cos(C)+B*cos(C+D)→Z
+ClrHome
+Disp "P=(X,Z):",round({X,Z},4)
+Pause 
+Stop
+Lbl 2
+ClrHome
+Input "L1? ",A
+Input "L2? ",B
+Input "X? ",X
+Input "Z? ",Z
+(X²+Z²-A²-B²)/(2AB)→K
+If abs(K)>1
+Then
+Disp "UNREACHABLE"
+Stop
+End
+cos⁻¹(K)→D
+R►Pθ(Z,X)→P
+R►Pθ(A+B*cos(D),B*sin(D))→Q
+ClrHome
+Disp "SOL1 {T1,T2}:",round({P-Q,D},4)
+Disp "SOL2 {T1,T2}:",round({P+Q,⁻D},4)
+Pause 
+Stop
+Lbl Q
+Stop

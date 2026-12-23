@@ -1,0 +1,64 @@
+Degree
+ClrHome
+Menu("2-LINK ARM XZ","FORWARD",1,"INVERSE",2,"QUIT",Q)
+Lbl 1
+ClrHome
+Input "L1? ",A
+Input "L2? ",B
+Input "THETA1? ",C
+Input "THETA2? ",D
+A*sin(C)+B*sin(C+D)→X
+A*cos(C)+B*cos(C+D)→Z
+ClrHome
+Output(1,1,"FORWARD KIN")
+Output(3,1,"X=")
+Output(3,4,round(X,3))
+Output(5,1,"Z=")
+Output(5,4,round(Z,3))
+Pause 
+Stop
+Lbl 2
+ClrHome
+Input "L1? ",A
+Input "L2? ",B
+Input "X? ",X
+Input "Z? ",Z
+X²+Z²→R
+(R-A²-B²)/(2AB)→K
+If abs(K)>1
+Then
+ClrHome
+Output(1,1,"UNREACHABLE")
+Output(3,1,"R2 TOO BIG/SMALL")
+Pause 
+Stop
+End
+cos⁻¹(K)→D
+R►Pθ(Z,X)→P
+R►Pθ(A+B*cos(D),B*sin(D))→Q
+ClrHome
+Output(1,1,"R2=")
+Output(1,5,round(R,3))
+Output(2,1,"THETA2=")
+Output(2,8,round(D,2))
+Output(3,1,"PHI=")
+Output(3,5,round(P,2))
+Output(4,1,"ALPHA=")
+Output(4,7,round(Q,2))
+Pause 
+ClrHome
+Output(1,1,"ANSWER: ELBOW UP")
+Output(2,1,"THETA1=")
+Output(2,8,round(P-Q,2))
+Output(3,1,"THETA2=")
+Output(3,8,round(D,2))
+Output(5,1,"ELBOW DOWN")
+Output(6,1,"THETA1=")
+Output(6,8,round(P+Q,2))
+Output(7,1,"THETA2=")
+Output(7,8,round(⁻D,2))
+Pause 
+Stop
+Lbl Q
+Stop
+

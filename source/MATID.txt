@@ -1,0 +1,72 @@
+ClrHome
+Disp "READS MATRIX [A]","(4X4)",""
+0→T
+For(I,1,3)
+If [A](I,4)≠0:1→T
+End
+0→O
+For(I,1,3)
+For(J,1,3)
+If I≠J and [A](I,J)≠0:1→O
+End
+End
+ClrHome
+If T:Then
+Disp "TRANSLATION BY"
+Disp {[A](1,4),[A](2,4),[A](3,4)}
+End
+If not(O):Then
+If [A](1,1)=1 and [A](2,2)=1 and [A](3,3)=1:Then
+If not(T):Disp "IDENTITY"
+Else
+If [A](1,1)=[A](2,2) and [A](2,2)=[A](3,3):Then
+Disp "UNIFORM SCALING"
+Else
+Disp "NONUNIF SCALING"
+End
+Disp {[A](1,1),[A](2,2),[A](3,3)}
+End
+Else
+0→R
+If [A](1,1)=1 and [A](1,2)=0 and [A](1,3)=0 and [A](2,1)=0 and [A](3,1)=0 and [A](2,2)=[A](3,3) and [A](2,3)=⁻[A](3,2):1→R
+If [A](2,2)=1 and [A](2,1)=0 and [A](2,3)=0 and [A](1,2)=0 and [A](3,2)=0 and [A](1,1)=[A](3,3) and [A](1,3)=⁻[A](3,1):2→R
+If [A](3,3)=1 and [A](3,1)=0 and [A](3,2)=0 and [A](1,3)=0 and [A](2,3)=0 and [A](1,1)=[A](2,2) and [A](1,2)=⁻[A](2,1):3→R
+If R=1:Disp "ROTATION ABOUT X"
+If R=2:Disp "ROTATION ABOUT Y"
+If R=3:Disp "ROTATION ABOUT Z"
+If R=0:Disp "SHEAR OR MIXED"
+End
+Pause 
+Lbl M
+Menu("PICTURE","XY VIEW",XY,"XZ VIEW",XZ,"YZ VIEW",YZ,"QUIT",QQ)
+Lbl XY
+1→P:2→Q:Goto G
+Lbl XZ
+1→P:3→Q:Goto G
+Lbl YZ
+2→P:3→Q:Goto G
+Lbl G
+{0,1,1,0}→L₃
+{0,0,1,1}→L₄
+[A](P,P)L₃+[A](P,Q)L₄+[A](P,4)→L₁
+[A](Q,P)L₃+[A](Q,Q)L₄+[A](Q,4)→L₂
+min(augment(L₁,{0}))-1→Xmin
+max(augment(L₁,{1}))+1→Xmax
+min(augment(L₂,{0}))-1→Ymin
+max(augment(L₂,{1}))+1→Ymax
+FnOff 
+PlotsOff 
+AxesOn 
+ClrDraw
+For(I,1,4)
+I+1-4(I=4)→J
+Line(L₃(I),L₄(I),L₃(J),L₄(J))
+Line(L₁(I),L₂(I),L₁(J),L₂(J))
+End
+Pt-On(L₁(1),L₂(1),2)
+Pt-On(L₁(2),L₂(2),3)
+DispGraph
+Pause 
+Goto M
+Lbl QQ
+ClrHome

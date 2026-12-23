@@ -1,0 +1,99 @@
+ClrHome
+0→A
+0→B
+0→C
+0→D
+0→E
+0→F
+0→G
+0→H
+0→I
+0→J
+0→K
+0→L
+Input "# POINTS? ",R
+Input "2D OR 3D? ",Q
+Input "T (0.5=MID)? ",T
+ClrHome
+Disp "X VALUES"
+Input "X1? ",A
+Input "X2? ",B
+If R>2
+Input "X3? ",C
+If R>3
+Input "X4? ",D
+ClrHome
+Disp "Y VALUES"
+Input "Y1? ",E
+Input "Y2? ",F
+If R>2
+Input "Y3? ",G
+If R>3
+Input "Y4? ",H
+If Q=3
+Then
+ClrHome
+Disp "Z VALUES"
+Input "Z1? ",I
+Input "Z2? ",J
+If R>2
+Input "Z3? ",K
+If R>3
+Input "Z4? ",L
+End
+0→M
+0→N
+0→O
+0→P
+If R=2
+Then
+1-T→M
+T→N
+End
+If R=3
+Then
+(1-T)²→M
+2T(1-T)→N
+T²→O
+End
+If R=4
+Then
+(1-T)³→M
+3T(1-T)²→N
+3T²(1-T)→O
+T³→P
+End
+M*A+N*B+O*C+P*D→X
+M*E+N*F+O*G+P*H→Y
+M*I+N*J+O*K+P*L→Z
+ClrHome
+Output(1,1,"T=")
+Output(1,4,T)
+Output(2,1,"WEIGHT 1=")
+Output(2,11,round(M,4))
+Output(3,1,"WEIGHT 2=")
+Output(3,11,round(N,4))
+If R>2
+Then
+Output(4,1,"WEIGHT 3=")
+Output(4,11,round(O,4))
+End
+If R>3
+Then
+Output(5,1,"WEIGHT 4=")
+Output(5,11,round(P,4))
+End
+Pause 
+ClrHome
+Output(1,1,"POINT ON CURVE")
+Output(3,1,"X=")
+Output(3,4,round(X,3))
+Output(4,1,"Y=")
+Output(4,4,round(Y,3))
+If Q=3
+Then
+Output(5,1,"Z=")
+Output(5,4,round(Z,3))
+End
+Pause 
+

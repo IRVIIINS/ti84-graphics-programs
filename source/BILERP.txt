@@ -1,0 +1,53 @@
+ClrHome
+Menu("BILINEAR","4 VALS + S,T",1,"TEXTURE + U,V",2,"QUIT",Q)
+Lbl 1
+ClrHome
+Disp "BOTTOM ROW L,R"
+Input "U00? ",A
+Input "U10? ",B
+Disp "TOP ROW L,R"
+Input "U01? ",C
+Input "U11? ",D
+Input "S HORIZ 0-1? ",S
+Input "T VERT 0-1? ",T
+Goto C
+Lbl 2
+ClrHome
+Input "WIDTH? ",W
+Input "HEIGHT? ",H
+{H,W}→dim([B])
+Disp "ROWS FROM TOP","TYPE AS {A,B}"
+For(J,1,H)
+Disp "ROW",J
+Input "? ",L₁
+For(I,1,W)
+L₁(I)→[B](J,I)
+End
+End
+Disp "(0,0)=LOWER LEFT"
+Input "U? ",U
+Input "V? ",V
+max(0,min(W-1,UW-.5))→X
+max(0,min(H-1,VH-.5))→Y
+int(X)→I
+min(I+1,W-1)→K
+X-I→S
+int(Y)→J
+min(J+1,H-1)→M
+Y-J→T
+[B](H-J,I+1)→A
+[B](H-J,K+1)→B
+[B](H-M,I+1)→C
+[B](H-M,K+1)→D
+Lbl C
+A+S(B-A)→E
+C+S(D-C)→F
+E+T(F-E)→G
+ClrHome
+Disp "S,T:",round({S,T},4)
+Disp "BOTTOM U0:",round(E,5),"TOP U1:",round(F,5)
+Disp "RESULT:",round(G,5)
+Pause 
+Stop
+Lbl Q
+Stop

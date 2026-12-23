@@ -1,0 +1,26 @@
+ClrHome
+Disp "MIPMAP STORAGE"
+Input "WIDTH? ",W
+Input "HEIGHT? ",H
+Input "LEVELS 0=ALL? ",K
+Input "BYTES/TEXEL? ",B
+0→S
+0→L
+W→X
+H→Y
+0→F
+While not(F)
+S+XY→S
+L+1→L
+If L=K or (X=1 and Y=1)
+1→F
+max(1,int(X/2))→X
+max(1,int(Y/2))→Y
+End
+ClrHome
+Disp "LEVELS:",L,"TEXELS:",S
+Disp "RATIO VS BASE:",S/(WH),S/(WH)►Frac
+Pause 
+ClrHome
+Disp "BYTES:",SB,"LIMIT=4/3",4/3
+Pause 

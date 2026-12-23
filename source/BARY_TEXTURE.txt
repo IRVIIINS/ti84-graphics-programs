@@ -1,0 +1,25 @@
+ClrHome
+Input "AX=",A
+Input "AY=",B
+Input "BX=",C
+Input "BY=",D
+Input "CX=",E
+Input "CY=",F
+Input "PX=",X
+Input "PY=",Y
+Input "TA U=",G
+Input "TA V=",H
+Input "TB U=",I
+Input "TB V=",J
+Input "TC U=",K
+Input "TC V=",L
+(⁻(X-C)(F-D)+(Y-D)(E-C))/(⁻(A-C)(F-D)+(B-D)(E-C))→P
+(⁻(X-E)(B-F)+(Y-F)(A-E))/(⁻(C-E)(B-F)+(D-F)(A-E))→Q
+1-P-Q→R
+PG+QI+RK→U
+PH+QJ+RL→V
+ClrHome
+Disp "ALPHA BETA GAMMA"
+Disp {P,Q,R}
+Disp "TEXTURE TX,TY"
+Disp {U,V}
